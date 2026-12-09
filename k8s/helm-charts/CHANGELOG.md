@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.44 (2026-12-07)
+
+**Bug Fixes**
+- Scrape Slurm metrics only from the active slurmctld. A standby slurmctld in a controller HA cluster is no longer scraped, which crashed it on Slurm 25.11.2 to 25.11.6 ([491fdae](https://github.com/crusoecloud/crusoe-watch-agent/commit/491fdae))
+- Keep a custom metrics ConfigMap across a helm upgrade ([977f76d](https://github.com/crusoecloud/crusoe-watch-agent/commit/977f76d))
+
+**Improvements**
+- Forward Vector's component sent and received byte counters in its internal metrics ([cb91015](https://github.com/crusoecloud/crusoe-watch-agent/commit/cb91015))
+- Bump vector-config-reloader, log collector and monitoring token job to 0.2.37
+
+
 ## 0.3.43 (2026-11-12)
 
 - Update Crusoe Metrics Exporter to resolve CVEs in dependent container images
