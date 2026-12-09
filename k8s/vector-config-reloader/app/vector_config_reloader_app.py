@@ -83,12 +83,17 @@ POD_TYPE_AMD = "amd_exporter"
 # Most exporters identify themselves via the standard `app.kubernetes.io/name`
 # label. DCGM is the exception (uses legacy `app=nvidia-dcgm-exporter`);
 # custom metrics uses the `crusoe.ai/scrape` annotation; AMD also requires a
-# namespace match (handled by amd_manager).
+# namespace match (handled by amd_manager), and so does KSM (KSM_NAMESPACE).
 APP_KUBERNETES_NAME_TO_TYPE = {
     "kube-state-metrics": POD_TYPE_KSM,
     "slurmctld": POD_TYPE_SLURM,
     "crusoe-metrics-exporter": POD_TYPE_CME,
 }
+
+# CMK runs its kube-state-metrics in kube-system. Customers often deploy their
+# own (kube-prometheus-stack carries the same app.kubernetes.io/name label), and
+# scraping it sends their cluster state to the CMK tenant a second time.
+KSM_NAMESPACE = "kube-system"
 
 
 def vrl_set_scrape_tag(tag: str, value: str) -> str:
@@ -740,8 +745,8 @@ if exists(.metadata.level) {
 
         Custom metrics is opt-in via annotation; DCGM uses the legacy `app`
         label; KSM/Slurm/CME use the standard `app.kubernetes.io/name` label
-        and are looked up via APP_KUBERNETES_NAME_TO_TYPE; AMD additionally
-        requires a namespace match (handled inside amd_manager).
+        and are looked up via APP_KUBERNETES_NAME_TO_TYPE; KSM and AMD
+        additionally require a namespace match (KSM_NAMESPACE, amd_manager).
         """
         annotations = pod.metadata.annotations or {}
         if annotations.get(CUSTOM_METRICS_SCRAPE_ANNOTATION) == "true":
@@ -752,6 +757,8 @@ if exists(.metadata.level) {
             return POD_TYPE_DCGM
 
         pod_type = APP_KUBERNETES_NAME_TO_TYPE.get(labels.get("app.kubernetes.io/name"))
+        if pod_type == POD_TYPE_KSM and pod.metadata.namespace != KSM_NAMESPACE:
+            return None
         if pod_type:
             return pod_type
 

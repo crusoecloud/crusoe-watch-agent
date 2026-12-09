@@ -152,7 +152,9 @@ def test_classify_pod():
     assert r.classify_pod(DummyPod("d2", "ns", ip="1.1.1.2", labels={"app": "other"})) is None
 
     # KSM / Slurm / CME use `app.kubernetes.io/name`
-    assert r.classify_pod(DummyPod("k", "ns", ip="1.1.1.3", labels={"app.kubernetes.io/name": "kube-state-metrics"})) == POD_TYPE_KSM
+    assert r.classify_pod(DummyPod("k", "kube-system", ip="1.1.1.3", labels={"app.kubernetes.io/name": "kube-state-metrics"})) == POD_TYPE_KSM
+    # A customer's own KSM (e.g. kube-prometheus-stack) outside kube-system is not scraped
+    assert r.classify_pod(DummyPod("k2", "prometheus-system", ip="1.1.1.8", labels={"app.kubernetes.io/name": "kube-state-metrics"})) is None
     assert r.classify_pod(DummyPod("s", "ns", ip="1.1.1.4", labels={"app.kubernetes.io/name": "slurmctld"})) == POD_TYPE_SLURM
     assert r.classify_pod(DummyPod("ce", "ns", ip="1.1.1.5", labels={"app.kubernetes.io/name": "crusoe-metrics-exporter"})) == POD_TYPE_CME
     assert r.classify_pod(DummyPod("u", "ns", ip="1.1.1.6", labels={"app.kubernetes.io/name": "unknown"})) is None
@@ -215,7 +217,7 @@ def test_set_custom_metrics_uses_cm_data_for_deployment_rules():
 
 
 def test_ksm_telemetry_scraped_as_its_own_pipeline():
-    pods = [DummyPod("ksm-1", "ns", ip="10.0.0.2",
+    pods = [DummyPod("ksm-1", "kube-system", ip="10.0.0.2",
                      labels={"app.kubernetes.io/name": "kube-state-metrics"})]
     r = _new_reloader_with_pods(pods)
     r.reconcile_once()
@@ -447,7 +449,7 @@ def test_every_sink_uses_the_location_gateway(monkeypatch):
     gw = "https://eu-iceland2-a.cms-gw.crusoecloud.com"
     r = _new_reloader_in_location(monkeypatch, GW_SINK, "eu-iceland2-a", slurm_metrics={"enabled": True})
     r.k8s_api_client._pods = [
-        DummyPod("ksm-1", "ns", ip="10.0.0.2", labels={"app.kubernetes.io/name": "kube-state-metrics"}),
+        DummyPod("ksm-1", "kube-system", ip="10.0.0.2", labels={"app.kubernetes.io/name": "kube-state-metrics"}),
         DummyPod("slurm-1", "ns", ip="10.0.0.3", labels={"app.kubernetes.io/name": "slurmctld"}),
         DummyPod("cme-1", "ns", ip="10.0.0.4", labels={"app.kubernetes.io/name": "crusoe-metrics-exporter"}),
         DummyPod("app-1", "ns", ip="10.0.0.5", ann={CUSTOM_METRICS_SCRAPE_ANNOTATION: "true"}),
