@@ -22,6 +22,8 @@ include:
   - local: ci/helm-package.gitlab-ci.yml
   - local: ci/semver-tag.gitlab-ci.yml
   - local: ci/script-signing.gitlab-ci.yml
+  - project: 'crusoeenergy/island/crusoe-resource-manager'
+    file: '/ci-templates/validate-manifest.gitlab-ci.yml'
 
 lint:mr:
   stage: .pre
@@ -105,3 +107,8 @@ no_op_pipeline_stub:
 
   script: |
     echo 'job that will run if we do not change files in the submodules to ensure that a pipeline is always created'
+
+validate_manifest:
+  variables:
+    CI_IMAGE: registry.gitlab.com/crusoeenergy/tools/go-ci-1.26
+    CI_IMAGE_TAG: master

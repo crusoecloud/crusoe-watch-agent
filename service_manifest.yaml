@@ -8,3 +8,20 @@ spec:
   description: >-
     A lightweight, open-source agent that runs on customer VMs to collect host and GPU metrics. 
     It is the primary tool for collecting metrics on individual VMs.
+
+  # bc/dr fields
+  resiliency:
+    tier: 1
+    rebuild_estimate: hours
+    dependencies:
+      # Hard dependencies
+      - name: cms-ingress
+        type: hard
+      - name: cml-ingress
+        type: hard
+      - name: o11y-manager
+        type: hard
+      - name: cms-data-processor
+        type: hard
+      - name: cms-metrics-publisher
+        type: hard
