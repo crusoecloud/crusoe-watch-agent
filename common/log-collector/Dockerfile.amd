@@ -50,6 +50,24 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libdrm-amdgpu1 \
     && rm -rf /var/lib/apt/lists/*
 
+# Distrust the eMudhra/emSign roots. Upstream ca-certificates dropped only
+# emSign ECC Root CA - G3 after the intermediate CA key compromise
+# (CVE-2026-113470); the rest of the family is still shipped and still trusted.
+# requests reads the OS store here, so certifi's own bundle -- which
+# update-ca-certificates never touches -- is not a second trust path.
+# update-ca-certificates writes one plaintext-named .pem per trusted anchor,
+# so the closing check fails the build if any emSign root survived the rebuild.
+ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+RUN set -eu; \
+    sed -i \
+        -e 's|^mozilla/emSign_ECC_Root_CA_-_G3\.crt$|!&|' \
+        -e 's|^mozilla/emSign_Root_CA_-_G1\.crt$|!&|' \
+        -e 's|^mozilla/emSign_Root_CA_-_C1\.crt$|!&|' \
+        -e 's|^mozilla/emSign_ECC_Root_CA_-_C3\.crt$|!&|' \
+        /etc/ca-certificates.conf; \
+    update-ca-certificates --fresh; \
+    ! ls /etc/ssl/certs | grep -qi emsign
+
 # ROCm tools (amd-smi, rocminfo, rocm-smi) install into /opt/rocm/bin, which is not on the default PATH.
 ENV PATH="/opt/rocm/bin:${PATH}"
 
