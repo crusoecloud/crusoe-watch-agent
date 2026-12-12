@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.45 (2026-12-11)
+**Bug Fixes**
+- Distrust the remaining emSign CA roots (CVE-2026-113470) in the log collector images, which upstream ca-certificates still ships as trusted ([b27cdd0](https://github.com/crusoecloud/crusoe-watch-agent/commit/b27cdd0))
+- Bump log collector to 0.2.38
+
+
 ## 0.3.44 (2026-12-07)
 
 **Bug Fixes**

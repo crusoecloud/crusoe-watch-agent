@@ -974,7 +974,7 @@ vector:
 # Log Collector configuration
 logCollector:
   # Shared defaults (applied to both NVIDIA and AMD unless overridden per-vendor)
-  imageTag: v0.2.37
+  imageTag: v0.2.38
   pullPolicy: IfNotPresent
 
   env:
