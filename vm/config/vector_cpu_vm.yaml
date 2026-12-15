@@ -263,6 +263,7 @@ sinks:
         request:
             headers:
                 X-Crusoe-Vm-Id: "${VM_ID}"
+                X-Crusoe-Source-Id: "cms:cwa:vm/${VM_ID:-unknown}"
                 User-Agent: "CrusoeWatchAgent/VM-${AGENT_VERSION}"
         auth:
             strategy: bearer
@@ -291,6 +292,7 @@ sinks:
         request:
           headers:
             X-Crusoe-Vm-Id: "${VM_ID}"
+            X-Crusoe-Source-Id: "cms:cwa:vm/${VM_ID:-unknown}"
             User-Agent: "CrusoeWatchAgent/VM-${AGENT_VERSION}"
           concurrency: adaptive
         batch:

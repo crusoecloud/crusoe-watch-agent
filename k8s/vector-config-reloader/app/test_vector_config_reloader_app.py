@@ -818,10 +818,11 @@ def test_logs_sink_identifies_agent_via_user_agent():
 
     headers = vector_cfg["sinks"]["crusoe_ingest"]["request"]["headers"]
     assert headers["User-Agent"] == "CrusoeWatchAgent/CMK-${CHART_VERSION}"
+    assert headers["X-Crusoe-Source-Id"] == "cms:cwa:cmk/${CRUSOE_CLUSTER_ID:-unknown}:node/${VM_ID:-unknown}"
 
 
 def test_metric_sinks_identify_vm_and_agent():
-    """All prometheus_remote_write sinks send X-Crusoe-Vm-Id and User-Agent headers."""
+    """All prometheus_remote_write sinks send X-Crusoe-Vm-Id, X-Crusoe-Source-Id and User-Agent headers."""
     r = VectorConfigReloader()
 
     for sink_cfg in (
@@ -832,7 +833,106 @@ def test_metric_sinks_identify_vm_and_agent():
     ):
         headers = sink_cfg["request"]["headers"]
         assert headers["X-Crusoe-Vm-Id"] == "${VM_ID:-unknown}"
+        assert headers["X-Crusoe-Source-Id"] == "cms:cwa:cmk/${CRUSOE_CLUSTER_ID:-unknown}:node/${VM_ID:-unknown}"
         assert headers["User-Agent"] == "CrusoeWatchAgent/CMK-${CHART_VERSION}"
+
+
+def test_managed_custom_metrics_pod_sends_app_source_id():
+    """A crusoe.ai/app_id pod sends as an app; other pods keep the node source id,
+    and the shared sink template is not mutated."""
+    r = _new_reloader_with_pods([])
+    vector_cfg = {"sources": {}, "transforms": {}, "sinks": {}}
+    eps = [
+        {"url": "http://10.2.0.1:9100/metrics", "pod_ip": "10.2.0.1",
+         "pod_name": "managed-1", "deployment_name": "", "app_id": "demo_abc123"},
+        {"url": "http://10.2.0.2:9100/metrics", "pod_ip": "10.2.0.2",
+         "pod_name": "svc-x-1", "deployment_name": ""},
+    ]
+    r.set_custom_metrics_scrape_config(vector_cfg, eps, {})
+
+    node_id = "cms:cwa:cmk/${CRUSOE_CLUSTER_ID:-unknown}:node/${VM_ID:-unknown}"
+    sinks = vector_cfg["sinks"]
+    assert (sinks["managed_1_sink"]["request"]["headers"]["X-Crusoe-Source-Id"]
+            == "cms:cwa:app/demo_abc123:cmk/${CRUSOE_CLUSTER_ID:-unknown}")
+    assert sinks["svc_x_1_sink"]["request"]["headers"]["X-Crusoe-Source-Id"] == node_id
+    assert r.custom_metrics_sink_config["request"]["headers"]["X-Crusoe-Source-Id"] == node_id
+
+
+def test_source_id_values():
+    """The wire format is a contract with ingress, so pin every agent's id as a literal."""
+    assert vcr_mod.CMK_NODE_SOURCE_ID == "cms:cwa:cmk/${CRUSOE_CLUSTER_ID:-unknown}:node/${VM_ID:-unknown}"
+    assert vcr_mod.cmk_app_source_id("demo_abc123") == "cms:cwa:app/demo_abc123:cmk/${CRUSOE_CLUSTER_ID:-unknown}"
+
+
+# Sink types that never leave the host carry no source id. Any other type counts as outbound,
+# so a new network sink must send a source id without a test change.
+LOCAL_SINK_TYPES = {"file", "console", "blackhole", "prometheus_exporter"}
+PLACEHOLDER_RE = re.compile(r"\$\{[^}]*\}")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+VM_SOURCE_ID = "cms:cwa:vm/${VM_ID:-unknown}"
+
+
+def _assert_outbound_sinks_send_source_id(sinks, allowed_ids, where):
+    """Every outbound sink sends one of allowed_ids, and every placeholder in it has a
+    ':-' default so an unset variable can't empty part of the id."""
+    outbound = 0
+    for name, sink in sinks.items():
+        if sink.get("type") in LOCAL_SINK_TYPES:
+            continue
+        outbound += 1
+        sid = ((sink.get("request") or {}).get("headers") or {}).get("X-Crusoe-Source-Id")
+        assert sid in allowed_ids, f"{where}: sink {name} ({sink.get('type')}) sends {sid!r}"
+        for ph in PLACEHOLDER_RE.findall(sid):
+            assert ":-" in ph, f"{where}: sink {name}: {ph} has no default"
+    assert outbound > 0, f"{where}: no outbound sinks checked"
+
+
+def test_every_outbound_cmk_sink_sends_source_id():
+    """Renders the chart's real base config plus every reloader-built pipeline."""
+    chart_values = yaml.safe_load((REPO_ROOT / "k8s/helm-charts/values.yaml").read_text())
+    Path(vcr_mod.VECTOR_BASE_CONFIG_PATH).write_text(yaml.safe_dump(chart_values["vector"]["customConfig"]))
+
+    r = _new_reloader_with_pods([
+        DummyPod("ksm-1", "kube-system", ip="10.0.0.2", labels={"app.kubernetes.io/name": "kube-state-metrics"}),
+        DummyPod("slurm-1", "ns", ip="10.0.0.3", labels={"app.kubernetes.io/name": "slurmctld"}),
+        DummyPod("cme-1", "ns", ip="10.0.0.4", labels={"app.kubernetes.io/name": "crusoe-metrics-exporter"}),
+        DummyPod("managed-1", "ns", ip="10.2.0.1",
+                 ann={CUSTOM_METRICS_SCRAPE_ANNOTATION: "true", vcr_mod.CUSTOM_METRICS_APP_ID_ANNOTATION: "demo_abc123"}),
+        DummyPod("svc-x-1", "ns", ip="10.2.0.2", ann={CUSTOM_METRICS_SCRAPE_ANNOTATION: "true"}),
+    ])
+    r.slurm_cfg.enabled = True
+    r.reconcile_once()
+    sinks = YamlUtils.load_yaml_config(vcr_mod.VECTOR_CONFIG_PATH)["sinks"]
+
+    assert {"cms_gateway_node_metrics", "crusoe_ingest", "kube_state_metrics_sink",
+            "slurm_metrics_sink", "crusoe_metrics_exporter_sink",
+            "managed_1_sink", "svc_x_1_sink"} <= sinks.keys()
+    _assert_outbound_sinks_send_source_id(
+        sinks, {vcr_mod.CMK_NODE_SOURCE_ID, vcr_mod.cmk_app_source_id("demo_abc123")}, "cmk")
+    assert sinks["managed_1_sink"]["request"]["headers"]["X-Crusoe-Source-Id"] == \
+        vcr_mod.cmk_app_source_id("demo_abc123")
+
+
+@pytest.mark.parametrize("config_file", sorted((REPO_ROOT / "vm/config").glob("vector_*.yaml")),
+                         ids=lambda p: p.name)
+def test_every_outbound_vm_sink_sends_source_id(config_file):
+    sinks = yaml.safe_load(config_file.read_text())["sinks"]
+    _assert_outbound_sinks_send_source_id(sinks, {VM_SOURCE_ID}, config_file.name)
+
+
+def test_cluster_exporter_sinks_share_no_nested_config():
+    """Cluster exporter sinks are deep copies: a nested override on one sink can't leak
+    into the spec's template or a sibling sink built from the same template."""
+    r = _new_reloader_with_pods([])
+    vector_cfg = {"sources": {}, "transforms": {}, "sinks": {}}
+    r._apply_cluster_exporter(vector_cfg, r.ksm_spec, "10.0.0.2")
+    r._apply_cluster_exporter(vector_cfg, r.ksm_telemetry_spec, "10.0.0.2")
+
+    sinks = vector_cfg["sinks"]
+    sinks["kube_state_metrics_sink"]["request"]["headers"]["X-Crusoe-Source-Id"] = "changed"
+    node_id = vcr_mod.CMK_NODE_SOURCE_ID
+    assert sinks["kube_state_metrics_telemetry_sink"]["request"]["headers"]["X-Crusoe-Source-Id"] == node_id
+    assert r.ksm_spec.sink_config["request"]["headers"]["X-Crusoe-Source-Id"] == node_id
 
 
 def test_logs_envelope_contract():

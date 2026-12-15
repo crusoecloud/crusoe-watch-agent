@@ -1,4 +1,4 @@
-import os, signal, re, logging, threading, sys, time, hashlib, json
+import os, signal, re, logging, threading, sys, time, hashlib, json, copy
 import http.client
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -27,6 +27,27 @@ DCGM_JOB_TRANSFORM_NAME = "tag_dcgm_job"
 SERVICE_LABEL = "CMK"
 DCGM_JOB = "nvidia-dcgm-exporter"
 SCRAPED_POD_JOB = "kubernetes-pods"
+
+# X-Crusoe-Source-Id identifies which agent sent a request. Values are Vector env-var
+# placeholders; each defaults to "unknown" so an unset variable can't empty part of the id.
+SOURCE_ID_HEADER = "X-Crusoe-Source-Id"
+SOURCE_ID_PREFIX = "cms:cwa"
+SRC_VM_ID = "${VM_ID:-unknown}"
+SRC_CLUSTER_ID = "${CRUSOE_CLUSTER_ID:-unknown}"
+
+
+def source_id(*parts):
+    """Join (kind, value) parts, in order, onto SOURCE_ID_PREFIX."""
+    return ":".join([SOURCE_ID_PREFIX] + [f"{kind}/{value}" for kind, value in parts])
+
+
+def cmk_app_source_id(app_id):
+    """Source id for a managed custom-metrics pod (crusoe.ai/app_id)."""
+    return source_id(("app", app_id), ("cmk", SRC_CLUSTER_ID))
+
+
+# Source id for the CMK node agent.
+CMK_NODE_SOURCE_ID = source_id(("cmk", SRC_CLUSTER_ID), ("node", SRC_VM_ID))
 
 # Log sources and pipeline constants (each is referenced from multiple places
 # inside set_logs_config to wire the source -> filter -> transform -> sink graph)
@@ -795,6 +816,7 @@ if exists(.metadata.level) {
             "request": {
                 "headers": {
                     "X-Crusoe-Vm-Id": "${VM_ID:-unknown}",
+                    SOURCE_ID_HEADER: CMK_NODE_SOURCE_ID,
                     "User-Agent": "CrusoeWatchAgent/CMK-${CHART_VERSION}",
                 },
                 "concurrency": "adaptive",
@@ -933,9 +955,10 @@ if exists(.metadata.level) {
             "inputs": [spec.source_name],
             "source": spec.transform_source,
         }
-        # Wire the sink to read from this exporter's transform; copy so we don't
-        # mutate the spec's stored sink_config across reconcile cycles.
-        sink = dict(spec.sink_config, inputs=[spec.transform_name])
+        # Wire the sink to read from this exporter's transform. Deep copy so nothing nested
+        # (e.g. headers) is shared with the spec's stored sink_config or sibling sinks.
+        sink = copy.deepcopy(spec.sink_config)
+        sink["inputs"] = [spec.transform_name]
         sink["buffer"] = self.sink_buffer_config
         vector_cfg.setdefault("sinks", {})[spec.sink_name] = sink
 
@@ -1065,6 +1088,7 @@ if exists(.metadata.level) {
             "request": {
                 "headers": {
                     "X-Crusoe-Vm-Id": "${VM_ID:-unknown}",
+                    SOURCE_ID_HEADER: CMK_NODE_SOURCE_ID,
                     "User-Agent": "CrusoeWatchAgent/CMK-${CHART_VERSION}",
                 },
             },
@@ -1121,11 +1145,13 @@ if exists(.metadata.level) {
             }
 
             sink_name = f"{pod_name_sanitized}_sink"
-            sink_config = self.custom_metrics_sink_config.copy()
+            # Deep copy: per-pod header overrides must not leak into the shared template.
+            sink_config = copy.deepcopy(self.custom_metrics_sink_config)
             sink_config["inputs"] = [transform_name]
             if endpoint.get("app_id"):
                 LOG.info(f"Managed custom metrics pod detected: '{endpoint['pod_name']}'")
                 sink_config["endpoint"] = f"{self.custom_sink_endpoint}/{endpoint['app_id']}"
+                sink_config["request"]["headers"][SOURCE_ID_HEADER] = cmk_app_source_id(endpoint["app_id"])
             sinks[sink_name] = sink_config
             LOG.debug(f"Created custom metrics pipeline for pod '{endpoint['pod_name']}'")
 

@@ -12,9 +12,14 @@ config-reloader:test:
       changes:
         - k8s/vector-config-reloader/**/*
         - vm/docker/docker-compose-crusoe-metrics-exporter.yaml
+        # Tests also check the source-id header in these configs.
+        - vm/config/vector_*.yaml
+        - k8s/helm-charts/values.yaml
     - if: '$CI_COMMIT_BRANCH == "main"'
       changes:
         - k8s/vector-config-reloader/**/*
+        - vm/config/vector_*.yaml
+        - k8s/helm-charts/values.yaml
     - if: '$CI_COMMIT_TAG =~ /^v[0-9]/'
 
 config-reloader:build:

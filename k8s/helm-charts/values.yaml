@@ -549,6 +549,7 @@ vector:
         request:
           headers:
             X-Crusoe-Vm-Id: "${VM_ID}"
+            X-Crusoe-Source-Id: "cms:cwa:cmk/${CRUSOE_CLUSTER_ID:-unknown}:node/${VM_ID:-unknown}"
             User-Agent: "CrusoeWatchAgent/CMK-${CHART_VERSION}"
           concurrency: adaptive
         batch:
