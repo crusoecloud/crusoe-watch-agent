@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.26 (2026-12-16)
+
+- Include `X-Crusoe-Source-Id` header on all agent outbound requests to enable precise per-agent identification at the ingress ([0794acd](https://github.com/crusoecloud/crusoe-watch-agent/commit/0794acd))
+- Forward byte-volume counters (`component_received_bytes_total`, `component_sent_bytes_total`, and event-byte variants) in internal Vector component metrics ([cb91015](https://github.com/crusoecloud/crusoe-watch-agent/commit/cb91015))
+
+
 ## 1.0.25 (2026-11-12)
 
 - Update crusoe-metrics-exporter to 0.3.2 to resolve container dependency CVEs ([current HEAD](https://github.com/crusoecloud/crusoe-watch-agent/commit/))
