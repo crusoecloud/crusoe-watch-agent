@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.46 (2026-12-16)
+
+- Add `X-Crusoe-Source-Id` header to all agent requests for improved request identification ([0794acd](https://github.com/crusoecloud/crusoe-watch-agent/commit/0794acd))
+- Bump vector-config-reloader, log collector and monitoring token job to 0.2.39
+
+
 ## 0.3.45 (2026-12-11)
 **Bug Fixes**
 - Distrust the remaining emSign CA roots (CVE-2026-113470) in the log collector images, which upstream ca-certificates still ships as trusted ([b27cdd0](https://github.com/crusoecloud/crusoe-watch-agent/commit/b27cdd0))
