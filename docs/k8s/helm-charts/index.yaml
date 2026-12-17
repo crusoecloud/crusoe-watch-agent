@@ -2,7 +2,21 @@ apiVersion: v1
 entries:
   crusoe-watch-agent:
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.200626852Z"
+    created: "2026-12-17T23:07:00.481611145Z"
+    dependencies:
+    - name: vector
+      repository: https://helm.vector.dev
+      version: 0.52.0
+    description: Helm chart to deploy Crusoe Watch Agent, Crusoe Log Collector and
+      monitoring token job
+    digest: 4a59dcc5f61d5258a145a4b35e374a429fe58688ae1fabebe9e1609bf8e8fda4
+    name: crusoe-watch-agent
+    type: application
+    urls:
+    - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.46.tgz
+    version: 0.3.46
+  - apiVersion: v2
+    created: "2026-12-17T23:07:00.478660258Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -16,7 +30,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.45.tgz
     version: 0.3.45
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.197660844Z"
+    created: "2026-12-17T23:07:00.475398462Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -30,7 +44,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.44.tgz
     version: 0.3.44
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.194310398Z"
+    created: "2026-12-17T23:07:00.472593688Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -44,7 +58,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.43.tgz
     version: 0.3.43
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.191318112Z"
+    created: "2026-12-17T23:07:00.469184993Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -58,7 +72,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.42.tgz
     version: 0.3.42
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.187466746Z"
+    created: "2026-12-17T23:07:00.46645093Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -72,7 +86,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.41.tgz
     version: 0.3.41
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.184137714Z"
+    created: "2026-12-17T23:07:00.463475327Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -86,7 +100,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.40.tgz
     version: 0.3.40
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.177709019Z"
+    created: "2026-12-17T23:07:00.458220238Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -100,7 +114,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.39.tgz
     version: 0.3.39
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.174748909Z"
+    created: "2026-12-17T23:07:00.454668121Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -114,7 +128,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.38.tgz
     version: 0.3.38
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.17133867Z"
+    created: "2026-12-17T23:07:00.451024149Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -128,7 +142,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.37.tgz
     version: 0.3.37
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.168499774Z"
+    created: "2026-12-17T23:07:00.446993382Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -142,7 +156,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.36.tgz
     version: 0.3.36
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.165681546Z"
+    created: "2026-12-17T23:07:00.444339329Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -156,7 +170,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.35.tgz
     version: 0.3.35
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.162310984Z"
+    created: "2026-12-17T23:07:00.441661299Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -170,7 +184,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.34.tgz
     version: 0.3.34
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.159591149Z"
+    created: "2026-12-17T23:07:00.438447098Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -184,7 +198,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.33.tgz
     version: 0.3.33
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.155818188Z"
+    created: "2026-12-17T23:07:00.435820437Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -198,7 +212,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.32.tgz
     version: 0.3.32
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.153106031Z"
+    created: "2026-12-17T23:07:00.432984478Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -212,7 +226,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.31.tgz
     version: 0.3.31
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.150398646Z"
+    created: "2026-12-17T23:07:00.430166511Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -226,7 +240,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.30.tgz
     version: 0.3.30
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.144540924Z"
+    created: "2026-12-17T23:07:00.423383922Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -240,7 +254,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.29.tgz
     version: 0.3.29
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.141734337Z"
+    created: "2026-12-17T23:07:00.420754529Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -254,7 +268,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.28.tgz
     version: 0.3.28
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.138664651Z"
+    created: "2026-12-17T23:07:00.418104084Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -268,7 +282,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.27.tgz
     version: 0.3.27
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.135954649Z"
+    created: "2026-12-17T23:07:00.415001633Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -282,7 +296,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.26.tgz
     version: 0.3.26
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.13266293Z"
+    created: "2026-12-17T23:07:00.412394054Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -296,7 +310,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.25.tgz
     version: 0.3.25
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.12895736Z"
+    created: "2026-12-17T23:07:00.409322721Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -310,7 +324,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.24.tgz
     version: 0.3.24
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.126224081Z"
+    created: "2026-12-17T23:07:00.406696866Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -324,7 +338,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.23.tgz
     version: 0.3.23
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.123100074Z"
+    created: "2026-12-17T23:07:00.404101275Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -338,7 +352,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.22.tgz
     version: 0.3.22
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.12047639Z"
+    created: "2026-12-17T23:07:00.400515661Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -352,7 +366,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.21.tgz
     version: 0.3.21
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.117136452Z"
+    created: "2026-12-17T23:07:00.39671167Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -366,7 +380,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.20.tgz
     version: 0.3.20
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.111790143Z"
+    created: "2026-12-17T23:07:00.389166755Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -380,7 +394,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.19.tgz
     version: 0.3.19
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.108616001Z"
+    created: "2026-12-17T23:07:00.38535116Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -394,7 +408,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.18.tgz
     version: 0.3.18
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.105875561Z"
+    created: "2026-12-17T23:07:00.381374988Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -408,7 +422,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.15.tgz
     version: 0.3.15
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.10306523Z"
+    created: "2026-12-17T23:07:00.378930812Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -422,7 +436,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.14.tgz
     version: 0.3.14
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.09956069Z"
+    created: "2026-12-17T23:07:00.376462828Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -436,7 +450,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.13.tgz
     version: 0.3.13
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.096922221Z"
+    created: "2026-12-17T23:07:00.373251274Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -450,7 +464,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.12.tgz
     version: 0.3.12
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.09377781Z"
+    created: "2026-12-17T23:07:00.370824162Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -464,7 +478,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.11.tgz
     version: 0.3.11
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.091246274Z"
+    created: "2026-12-17T23:07:00.368075262Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -478,7 +492,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.10.tgz
     version: 0.3.10
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.214462601Z"
+    created: "2026-12-17T23:07:00.494799337Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -492,7 +506,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.9.tgz
     version: 0.3.9
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.211249774Z"
+    created: "2026-12-17T23:07:00.491780832Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -506,7 +520,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.8.tgz
     version: 0.3.8
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.208782941Z"
+    created: "2026-12-17T23:07:00.489376969Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -520,7 +534,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.7.tgz
     version: 0.3.7
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.206137287Z"
+    created: "2026-12-17T23:07:00.486925576Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -534,7 +548,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.6.tgz
     version: 0.3.6
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.20312268Z"
+    created: "2026-12-17T23:07:00.483972447Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -548,7 +562,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.5.tgz
     version: 0.3.5
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.18077217Z"
+    created: "2026-12-17T23:07:00.46061059Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -561,7 +575,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.4.tgz
     version: 0.3.4
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.1470238Z"
+    created: "2026-12-17T23:07:00.427557791Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -574,7 +588,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.3.tgz
     version: 0.3.3
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.114300873Z"
+    created: "2026-12-17T23:07:00.392394842Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -587,7 +601,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.2.tgz
     version: 0.3.2
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.088672995Z"
+    created: "2026-12-17T23:07:00.364305586Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -600,7 +614,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.1.tgz
     version: 0.3.1
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.085426538Z"
+    created: "2026-12-17T23:07:00.360627166Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -613,7 +627,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.3.0.tgz
     version: 0.3.0
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.082873637Z"
+    created: "2026-12-17T23:07:00.356686171Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -626,7 +640,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.2.8.tgz
     version: 0.2.8
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.079680942Z"
+    created: "2026-12-17T23:07:00.353326647Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -639,7 +653,7 @@ entries:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.2.7.tgz
     version: 0.2.7
   - apiVersion: v2
-    created: "2026-12-15T22:36:58.07708811Z"
+    created: "2026-12-17T23:07:00.349321798Z"
     dependencies:
     - name: vector
       repository: https://helm.vector.dev
@@ -651,4 +665,4 @@ entries:
     urls:
     - https://crusoecloud.github.io/crusoe-watch-agent/k8s/helm-charts/crusoe-watch-agent-0.2.6.tgz
     version: 0.2.6
-generated: "2026-12-15T22:36:58.074389793Z"
+generated: "2026-12-17T23:07:00.345598871Z"
